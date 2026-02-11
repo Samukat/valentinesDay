@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sunset-orange: #FF6B35;
+            --sunset-peach: #F7931E;
+            --sunset-pink: #FF9F80;
+            --ocean-deep: #004E89;
+            --ocean-mid: #1A659E;
+            --ocean-light: #5E9CCC;
+            --sand: #FFF4E6;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, var(--ocean-deep) 0%, var(--ocean-mid) 40%, var(--sunset-orange) 100%);
+            min-height: 100vh;
+            color: var(--sand);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Stars throughout the page */
+        .page-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: starTwinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Generate random star positions using nth-child */
+        .page-star:nth-child(1) {
+            top: 8%;
+            left: 12%;
+            animation-delay: 0s;
+        }
+
+        .page-star:nth-child(2) {
+            top: 15%;
+            left: 85%;
+            animation-delay: 0.5s;
+        }
+
+        .page-star:nth-child(3) {
+            top: 22%;
+            left: 45%;
+            animation-delay: 1s;
+        }
+
+        .page-star:nth-child(4) {
+            top: 5%;
+            left: 67%;
+            animation-delay: 1.5s;
+        }
+
+        .page-star:nth-child(5) {
+            top: 18%;
+            left: 23%;
+            animation-delay: 2s;
+        }
+
+        .page-star:nth-child(6) {
+            top: 28%;
+            left: 78%;
+            animation-delay: 2.5s;
+        }
+
+        .page-star:nth-child(7) {
+            top: 12%;
+            left: 55%;
+            animation-delay: 3s;
+        }
+
+        .page-star:nth-child(8) {
+            top: 35%;
+            left: 34%;
+            animation-delay: 0.3s;
+        }
+
+        .page-star:nth-child(9) {
+            top: 42%;
+            left: 89%;
+            animation-delay: 0.8s;
+        }
+
+        .page-star:nth-child(10) {
+            top: 48%;
+            left: 15%;
+            animation-delay: 1.3s;
+        }
+
+        .page-star:nth-child(11) {
+            top: 38%;
+            left: 62%;
+            animation-delay: 1.8s;
+        }
+
+        .page-star:nth-child(12) {
+            top: 52%;
+            left: 41%;
+            animation-delay: 2.3s;
+        }
+
+        .page-star:nth-child(13) {
+            top: 45%;
+            left: 71%;
+            animation-delay: 2.8s;
+        }
+
+        .page-star:nth-child(14) {
+            top: 58%;
+            left: 28%;
+            animation-delay: 0.6s;
+        }
+
+        .page-star:nth-child(15) {
+            top: 62%;
+            left: 83%;
+            animation-delay: 1.1s;
+        }
+
+        .page-star:nth-child(16) {
+            top: 68%;
+            left: 52%;
+            animation-delay: 1.6s;
+        }
+
+        .page-star:nth-child(17) {
+            top: 55%;
+            left: 9%;
+            animation-delay: 2.1s;
+        }
+
+        .page-star:nth-child(18) {
+            top: 72%;
+            left: 37%;
+            animation-delay: 2.6s;
+        }
+
+        .page-star:nth-child(19) {
+            top: 65%;
+            left: 65%;
+            animation-delay: 3.1s;
+        }
+
+        .page-star:nth-child(20) {
+            top: 78%;
+            left: 19%;
+            animation-delay: 0.4s;
+        }
+
+        .page-star:nth-child(21) {
+            top: 75%;
+            left: 76%;
+            animation-delay: 0.9s;
+        }
+
+        .page-star:nth-child(22) {
+            top: 82%;
+            left: 43%;
+            animation-delay: 1.4s;
+        }
+
+        .page-star:nth-child(23) {
+            top: 88%;
+            left: 88%;
+            animation-delay: 1.9s;
+        }
+
+        .page-star:nth-child(24) {
+            top: 85%;
+            left: 31%;
+            animation-delay: 2.4s;
+        }
+
+        .page-star:nth-child(25) {
+            top: 92%;
+            left: 58%;
+            animation-delay: 2.9s;
+        }
+
+        .page-star:nth-child(26) {
+            top: 7%;
+            left: 38%;
+            animation-delay: 0.7s;
+        }
+
+        .page-star:nth-child(27) {
+            top: 25%;
+            left: 92%;
+            animation-delay: 1.2s;
+        }
+
+        .page-star:nth-child(28) {
+            top: 33%;
+            left: 5%;
+            animation-delay: 1.7s;
+        }
+
+        .page-star:nth-child(29) {
+            top: 47%;
+            left: 49%;
+            animation-delay: 2.2s;
+        }
+
+        .page-star:nth-child(30) {
+            top: 60%;
+            left: 95%;
+            animation-delay: 2.7s;
+        }
+
+        .page-star:nth-child(31) {
+            top: 70%;
+            left: 11%;
+            animation-delay: 3.2s;
+        }
+
+        .page-star:nth-child(32) {
+            top: 80%;
+            left: 54%;
+            animation-delay: 0.2s;
+        }
+
+        .page-star:nth-child(33) {
+            top: 90%;
+            left: 22%;
+            animation-delay: 0.8s;
+        }
+
+        .page-star:nth-child(34) {
+            top: 95%;
+            left: 69%;
+            animation-delay: 1.3s;
+        }
+
+        .page-star:nth-child(35) {
+            top: 10%;
+            left: 74%;
+            animation-delay: 1.8s;
+        }
+
+        .page-star:nth-child(36) {
+            top: 20%;
+            left: 17%;
+            animation-delay: 2.3s;
+        }
+
+        .page-star:nth-child(37) {
+            top: 30%;
+            left: 60%;
+            animation-delay: 2.8s;
+        }
+
+        .page-star:nth-child(38) {
+            top: 40%;
+            left: 26%;
+            animation-delay: 3.3s;
+        }
+
+        .page-star:nth-child(39) {
+            top: 50%;
+            left: 81%;
+            animation-delay: 0.5s;
+        }
+
+        .page-star:nth-child(40) {
+            top: 64%;
+            left: 47%;
+            animation-delay: 1s;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(30, 78, 137, 0.3) 0%, transparent 50%);
+            animation: floatBg 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBg {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, -20px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--sunset-peach), var(--sunset-pink), var(--ocean-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+        }
+
+        /* Main image in hero - REPLACE THIS */
+        .hero-image {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1.5s ease-out 0.9s both, float 6s ease-in-out infinite;
+            margin-top: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--sand);
+            opacity: 0.7;
+        }
+
+        /* Section styling */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Letter Section */
+        .letter-section {
+            /* Removed background for continuous gradient */
+        }
+
+        .letter-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .letter-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .gallery-grid.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+            width: 80%;
+            padding: 0 1rem;
+        }
+
+        .gallery-text-overlay.show {
+            opacity: 1;
+        }
+
+        .gallery-text-overlay.fade-out {
+            opacity: 0;
+        }
+
+        /* Memory Timeline */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--sunset-orange), var(--ocean-light));
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: calc(50% + 2rem);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 2rem);
+        }
+
+        .timeline-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--sunset-peach);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Question Section */
+        .question-section {
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Horizon glow */
+        .horizon-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(to top,
+                    rgba(253, 180, 75, 0.3) 0%,
+                    rgba(247, 147, 30, 0.2) 30%,
+                    transparent 100%);
+            z-index: 0;
+        }
+
+        /* Setting Sun */
+        .setting-sun {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            z-index: 1;
+        }
+
+        .sun-circle {
+            position: absolute;
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FDB44B 0%, var(--sunset-peach) 40%, var(--sunset-orange) 70%, transparent 100%);
+            box-shadow:
+                0 0 80px rgba(253, 180, 75, 0.8),
+                0 0 140px rgba(247, 147, 30, 0.5),
+                0 0 200px rgba(255, 107, 53, 0.3);
+            animation: sunGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 80px rgba(253, 180, 75, 0.8),
+                    0 0 140px rgba(247, 147, 30, 0.5),
+                    0 0 200px rgba(255, 107, 53, 0.3);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 100px rgba(253, 180, 75, 1),
+                    0 0 160px rgba(247, 147, 30, 0.6),
+                    0 0 220px rgba(255, 107, 53, 0.4);
+            }
+        }
+
+        .sun-rays {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+        }
+
+        .ray {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to top, rgba(253, 180, 75, 0.5), transparent);
+            transform-origin: bottom center;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .ray:nth-child(1) {
+            transform: translateX(-50%) rotate(-50deg);
+            height: 100px;
+            animation-delay: 0s;
+        }
+
+        .ray:nth-child(2) {
+            transform: translateX(-50%) rotate(-40deg);
+            height: 140px;
+            animation-delay: 0.3s;
+        }
+
+        .ray:nth-child(3) {
+            transform: translateX(-50%) rotate(-30deg);
+            height: 110px;
+            animation-delay: 0.6s;
+        }
+
+        .ray:nth-child(4) {
+            transform: translateX(-50%) rotate(-20deg);
+            height: 130px;
+            animation-delay: 0.9s;
+        }
+
+        .ray:nth-child(5) {
+            transform: translateX(-50%) rotate(-10deg);
+            height: 120px;
+            animation-delay: 1.2s;
+        }
+
+        .ray:nth-child(6) {
+            transform: translateX(-50%) rotate(0deg);
+            height: 150px;
+            animation-delay: 1.5s;
+        }
+
+        .ray:nth-child(7) {
+            transform: translateX(-50%) rotate(10deg);
+            height: 120px;
+            animation-delay: 1.8s;
+        }
+
+        .ray:nth-child(8) {
+            transform: translateX(-50%) rotate(20deg);
+            height: 130px;
+            animation-delay: 2.1s;
+        }
+
+        .ray:nth-child(9) {
+            transform: translateX(-50%) rotate(30deg);
+            height: 110px;
+            animation-delay: 2.4s;
+        }
+
+        .ray:nth-child(10) {
+            transform: translateX(-50%) rotate(40deg);
+            height: 140px;
+            animation-delay: 2.7s;
+        }
+
+        .ray:nth-child(11) {
+            transform: translateX(-50%) rotate(50deg);
+            height: 100px;
+            animation-delay: 3s;
+        }
+
+        /* Water reflection */
+        .water-reflection {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(0, 78, 137, 0.3) 50%,
+                    rgba(0, 78, 137, 0.5) 100%);
+            z-index: 2;
+        }
+
+        .reflection-shimmer {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(to bottom,
+                    rgba(253, 180, 75, 0.4) 0%,
+                    rgba(247, 147, 30, 0.3) 40%,
+                    transparent 100%);
+            filter: blur(15px);
+            animation: ripple 3s ease-in-out infinite;
+        }
+
+        @keyframes ripple {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scaleY(1);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateX(-50%) scaleY(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        /* Clouds */
+        .sunset-clouds {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            height: 250px;
+            z-index: 3;
+        }
+
+        .cloud {
+            position: absolute;
+            filter: blur(2px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 159, 128, 0.3);
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 80px;
+            height: 40px;
+            top: 0;
+            left: 20px;
+        }
+
+        .cloud::after {
+            width: 60px;
+            height: 35px;
+            top: 8px;
+            left: 0;
+        }
+
+        .cloud span {
+            position: absolute;
+            background: rgba(255, 159, 128, 0.25);
+            border-radius: 50%;
+        }
+
+        .cloud:nth-child(1) {
+            left: 5%;
+            bottom: 100px;
+            animation: floatCloud1 25s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1)::before {
+            width: 100px;
+            height: 45px;
+        }
+
+        .cloud:nth-child(1)::after {
+            width: 70px;
+            height: 40px;
+        }
+
+        .cloud:nth-child(1) span:nth-child(1) {
+            width: 50px;
+            height: 30px;
+            top: 10px;
+            left: 60px;
+        }
+
+        .cloud:nth-child(1) span:nth-child(2) {
+            width: 40px;
+            height: 25px;
+            top: 5px;
+            left: 90px;
+        }
+
+        .cloud:nth-child(2) {
+            right: 10%;
+            bottom: 140px;
+            animation: floatCloud2 30s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(2)::before {
+            width: 120px;
+            height: 50px;
+        }
+
+        .cloud:nth-child(2)::after {
+            width: 80px;
+            height: 45px;
+        }
+
+        .cloud:nth-child(2) span:nth-child(1) {
+            width: 60px;
+            height: 35px;
+            top: 12px;
+            left: 70px;
+        }
+
+        .cloud:nth-child(2) span:nth-child(2) {
+            width: 50px;
+            height: 30px;
+            top: 8px;
+            left: 110px;
+        }
+
+        .cloud:nth-child(3) {
+            left: 65%;
+            bottom: 80px;
+            animation: floatCloud3 22s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(3)::before {
+            width: 90px;
+            height: 42px;
+        }
+
+        .cloud:nth-child(3)::after {
+            width: 65px;
+            height: 38px;
+        }
+
+        .cloud:nth-child(3) span:nth-child(1) {
+            width: 55px;
+            height: 32px;
+            top: 10px;
+            left: 55px;
+        }
+
+        .cloud:nth-child(4) {
+            left: 35%;
+            bottom: 160px;
+            animation: floatCloud4 28s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(4)::before {
+            width: 85px;
+            height: 40px;
+        }
+
+        .cloud:nth-child(4)::after {
+            width: 60px;
+            height: 36px;
+        }
+
+        .cloud:nth-child(4) span:nth-child(1) {
+            width: 45px;
+            height: 28px;
+            top: 8px;
+            left: 50px;
+        }
+
+        @keyframes floatCloud1 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateX(40px) translateY(-15px);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes floatCloud2 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateX(-30px) translateY(-20px);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes floatCloud3 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+                opacity: 0.35;
+            }
+
+            50% {
+                transform: translateX(25px) translateY(-12px);
+                opacity: 0.55;
+            }
+        }
+
+        @keyframes floatCloud4 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateX(-35px) translateY(-18px);
+                opacity: 0.6;
+            }
+        }
+
+        /* Stars starting to appear */
+        .early-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .star:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .star:nth-child(2) {
+            top: 30%;
+            left: 85%;
+            animation-delay: 0.5s;
+        }
+
+        .star:nth-child(3) {
+            top: 15%;
+            left: 60%;
+            animation-delay: 1s;
+        }
+
+        .star:nth-child(4) {
+            top: 40%;
+            left: 30%;
+            animation-delay: 1.5s;
+        }
+
+        .star:nth-child(5) {
+            top: 25%;
+            left: 75%;
+            animation-delay: 2s;
+        }
+
+        .star:nth-child(6) {
+            top: 35%;
+            left: 45%;
+            animation-delay: 2.5s;
+        }
+
+        .question-section h2,
+        .button-container,
+        #response {
+            position: relative;
+            z-index: 4;
+        }
+
+        .question-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 3rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--sunset-orange), var(--sunset-peach));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--sand);
+            border: 2px solid var(--sand);
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.95);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                margin-bottom: 3rem;
+                align-items: center;
+            }
+
+            .timeline-content {
+                margin: 0 !important;
+                width: 100%;
+                max-width: 400px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .timeline-image {
+                position: relative !important;
+                left: auto !important;
+                transform: none !important;
+                top: auto !important;
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1;
+                margin: 0 auto 1.5rem auto;
+                display: block;
+                z-index: 2;
+            }
+
+            .letter-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden class for animations */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* YAY Screen */
+        .yay-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--sunset-orange), var(--sunset-peach), var(--sunset-pink));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .yay-screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .yay-content {
+            text-align: center;
+            transform: scale(0);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .yay-screen.active .yay-content {
+            transform: scale(1);
+        }
+
+        .yay-screen h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .yay-screen p {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: white;
+            font-weight: 300;
+            max-width: 800px;
+            padding: 0 2rem;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            margin-top: 3rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Confetti hearts */
+        .confetti-heart {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 10000;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Birds */
+        .birds {
+            position: absolute;
+            top: 20%;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+        }
+
+        .bird svg {
+            fill: none;
+            stroke: rgba(0, 0, 0, 0.3);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .wing {
+            transform-origin: center;
+        }
+
+        .wing-left {
+            animation: flapLeft 0.5s ease-in-out infinite;
+        }
+
+        .wing-right {
+            animation: flapRight 0.5s ease-in-out infinite;
+        }
+
+        @keyframes flapLeft {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        @keyframes flapRight {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(25deg);
+            }
+        }
+
+        .bird-1 {
+            top: 15%;
+            left: -10%;
+            animation: flyAcross 25s linear infinite;
+        }
+
+        .bird-1 .wing-left {
+            animation-duration: 0.4s;
+        }
+
+        .bird-1 .wing-right {
+            animation-duration: 0.4s;
+        }
+
+        .bird-2 {
+            top: 30%;
+            left: -15%;
+            animation: flyAcross 30s linear infinite 5s;
+        }
+
+        .bird-2 .wing-left {
+            animation-duration: 0.5s;
+        }
+
+        .bird-2 .wing-right {
+            animation-duration: 0.5s;
+        }
+
+        .bird-3 {
+            top: 45%;
+            left: -20%;
+            animation: flyAcross 28s linear infinite 10s;
+        }
+
+        .bird-3 .wing-left {
+            animation-duration: 0.45s;
+        }
+
+        .bird-3 .wing-right {
+            animation-duration: 0.45s;
+        }
+
+        .bird-4 {
+            top: 20%;
+            left: -12%;
+            animation: flyAcross 32s linear infinite 15s;
+        }
+
+        .bird-4 .wing-left {
+            animation-duration: 0.48s;
+        }
+
+        .bird-4 .wing-right {
+            animation-duration: 0.48s;
+        }
+
+        .bird-5 {
+            top: 38%;
+            left: -18%;
+            animation: flyAcross 26s linear infinite 8s;
+        }
+
+        .bird-5 .wing-left {
+            animation-duration: 0.42s;
+        }
+
+        .bird-5 .wing-right {
+            animation-duration: 0.42s;
+        }
+
+        @keyframes flyAcross {
+            0% {
+                left: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 110%;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Stars throughout the page -->
+    <div class="page-stars">
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+        <div class="page-star"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Flying birds -->
+        <div class="birds">
+            <div class="bird bird-1">
+                <svg width="40" height="25" viewBox="0 0 40 25">
+                    <path class="wing wing-left" d="M 20 15 Q 12 5, 5 15" />
+                    <path class="wing wing-right" d="M 20 15 Q 28 5, 35 15" />
+                </svg>
+            </div>
+            <div class="bird bird-2">
+                <svg width="35" height="20" viewBox="0 0 35 20">
+                    <path class="wing wing-left" d="M 17.5 12 Q 10 4, 5 12" />
+                    <path class="wing wing-right" d="M 17.5 12 Q 25 4, 30 12" />
+                </svg>
+            </div>
+            <div class="bird bird-3">
+                <svg width="45" height="28" viewBox="0 0 45 28">
+                    <path class="wing wing-left" d="M 22.5 18 Q 13 6, 5 18" />
+                    <path class="wing wing-right" d="M 22.5 18 Q 32 6, 40 18" />
+                </svg>
+            </div>
+            <div class="bird bird-4">
+                <svg width="38" height="23" viewBox="0 0 38 23">
+                    <path class="wing wing-left" d="M 19 14 Q 11 5, 5 14" />
+                    <path class="wing wing-right" d="M 19 14 Q 27 5, 33 14" />
+                </svg>
+            </div>
+            <div class="bird bird-5">
+                <svg width="42" height="26" viewBox="0 0 42 26">
+                    <path class="wing wing-left" d="M 21 16 Q 12 5, 5 16" />
+                    <path class="wing wing-right" d="M 21 16 Q 30 5, 37 16" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>For My Georgia</h1>
+            <p>My cutie</p>
+            <!-- REPLACE THIS IMAGE: Add your main photo here -->
+
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczOTiUGEPg6xjfNtDxeBIy0GOJI4O9v9cd5EhjmHppFreC_fP857PCmFkQ9i-hJgGj3FexYhfpWqMnEckjHkbeAmmzmdR_wEPgQ5QHoQ1-MQNWL6u2IgTiw6KAQvka-Ch1pALU4u1c5fRAkzkO02SWyZ6g=w704-h939-s-no-gm?authuser=0"
+                alt="Us" class="hero-image">
+            <!-- <img src="https://lh3.googleusercontent.com/pw/AP1GczOf-Sz_kTaAd3quyCCLgCj2pnsVwbjqTsO_ZxXiYjYL74l-03sqcP9LlseuuW9ktrA-3ZmCStSNWoaQGwnK5ZcGdNClpr1NGJaxutH34MtdnyBCq01BeyjFo0YbSktc0EnUGaYCR_CTdd82gtWY75hr-A=w704-h939-s-no-gm?authuser=0"
+                alt="Us" class="hero-image"> -->
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section">
+        <h2 class="section-title hidden">A Letter to Georgia</h2>
+        <div class="letter-content hidden">
+            <p>To my Georgia, my cutie, my love. I know that right now we are far apart, but even still I feel close at
+                heart with you.</p>
+
+            <p>I can't believe that it has almost been two whole years, and it has been exactly 2 years since we first
+                met; I feel like I have learned so much about love over that time (and how comfy you are too hehe)</p>
+
+            <p>While writing this I am reading the post card you made for me where you say "I'll finally get to hold
+                you" and
+                all I can think is how soon I will get to finally hold you again aswell.</p>
+
+            <p>I Love You - Sam :).</p>
+
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section>
+        <h2 class="section-title hidden">Fun things :)</h2>
+        <p class="section-caption hidden"
+            style="text-align: center; font-size: 0.9rem; margin-top: -2rem; margin-bottom: 6rem; opacity: 0.7; font-weight: 300;">
+            press the photos</p>
+        <div class="gallery-grid hidden">
+            <!-- REPLACE THESE 6 IMAGES: Add your photos here -->
+            <div class="gallery-item" data-caption="More hikes to come">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczO_5EIzkQzCitBcjq1qdkEWfaoKRgLbaDqskyQkW6_KgEWwu_HBgNwFh-D-Kqs9vBDpQ2fBqbIM6ucjt7sHBAU9eHQ-iWY18xj2BMzRnDDVTtOCbOGAFOoCZM3D-d6bjPfBw6rXwQOqKk0zMk1u92K1UA=w1349-h1012-s-no-gm"
+                    alt="Memory 1">
+            </div>
+            <div class="gallery-item" data-caption="Cute couch cuddles">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczMI3A2D2PeuS3Xq2uy9xboavIWIl-0f3cNnCQmwccZX3SIZulc1f3Aw_aCoPQ3ok0HG98N2D0d1rA78aOQoAiMGCa0iSQLqrFAckMm-ja6xOLEm-ne6ABm1SPXt-7BzlpvqPwrXDI36Q7WLW7f9NIX6zw=w938-h1251-s-no-gm?authuser=0"
+                    alt="Memory 2">
+            </div>
+            <div class="gallery-item" data-caption="Yayyy coffee dates">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczO1kydVHG9hVUGP_HhE7_I_hnQ_xyPlAPwweRm_M_wSCrwmZMvmZLdZTmQMnpwM1nC1_eqJj9h_WSej8GlYyU-sFw0AzWC2-v08XKMhEyhyOMK-0YuU996pYnlpfA6qWOJTFds-AOCZ7UecCg56BGrsEQ=w758-h1011-s-no-gm?authuser=0"
+                    alt="Memory 3">
+            </div>
+            <div class="gallery-item" data-caption="SOOO CUDDLY">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczPqaDeTjElBHMDmsgjPRGSTOOD49mJMs9_LHU2L9t_cwtnEZIsnqdCfKEmJPj-9plKC3l7mL2hB1aJmR5HGrOchjIWd5qm9IkLgwY0sf_Vo4tiEBhtBe1_mpg931N779kwSNtizVKGwmfbU9yF9bdG1bA=w758-h1011-s-no-gm?authuser=0"
+                    alt="Memory 4">
+            </div>
+            <div class="gallery-item" data-caption="hehe plant Georiga">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczOcBMmksYw9soey_MvxpyKV68LXZR_pbPrr3u-0MhzIClwG-2SUWCNdau4M3cFWkwwFLEfbG6gbWZrY-LnAPM9xOzr-yh9xOnmVT1CpAOTcQB6quWqhxuRw9a95k_TVmfYIDHWBWRUM7kmwmjfdUui72g=w938-h1251-s-no-gm?authuser=0"
+                    alt="Memory 5">
+            </div>
+            <div class="gallery-item" data-caption="SUNSET RUNS">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczNprXLTNGaxz-6BtImv1UfHNrqatdyU_ZDLfikgBGyXlGhUVKkcreBhCNyqjCtSdc318Mm7uCAlm5m1o5EvwCgAu15Z2wv3ogvxjNCxSvkbGCDf4QHaPc27eYW18RGio5hSpVxtf9fAWW2yFmhkCeYN-A=w938-h1251-s-no-gm?authuser=0"
+                    alt="Memory 6">
+            </div>
+            <div class="gallery-item" data-caption="Cute and funny!">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczPSDmaqoT6MY9oxZyK5tYJ1ydR73w5qz--1P0VT9dCpTcc9oJfVKwXMsEu5qWmHFJ-vnEiMo7Y6n3Aj9rIzCKp0DSsKfSQFJbnfPBQiisWMG8wUT6KFmoWd6mSs4iMQSzrrpMzgAhAWog7OWGYsRwAe3A=w770-h1011-s-no-gm?authuser=0"
+                    alt="Memory 6">
+            </div>
+            <div class="gallery-item" data-caption="Cocktails!">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczMWqnAayOJDuAJ31tBeN6YxmkWw2ohAtXtaxdzYplsshUOkIkFwTnnMxJLeqUvrnmyhZavotOBHAjDnFPMbSdnIWZYiHBv0v2vhV1jss95PpfXXQ1FBQv1J0lI_2G4IG_osI1sLzjhBxvsetLJHD8TKjA=w1064-h798-s-no-gm?authuser=0"
+                    alt="Memory 6">
+            </div>
+
+
+
+
+
+
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section>
+        <h2 class="section-title hidden">Us over time</h2>
+        <div class="timeline hidden">
+            <!-- REPLACE THESE TIMELINE IMAGES AND TEXT -->
+            <div class="timeline-item">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczOVKQC6MV12FTLVpy_tM1LeclPkl1jFPyYjIRMICnr6gl-LWlcJAZxXrT_r2d_grfbct-vzmaxOPtqAqZ-43f1IALg11n_YixwxHscPRYuY0LV4j-J0KnwiRoOsh6Lw1ItJjI0RVFH6Yy-95LyV7y2Wtg=w1349-h1012-s-no-gm?authuser=0"
+                    alt="First Meeting" class="timeline-image">
+                <div class="timeline-content">
+                    <div class="timeline-date">One of our first dates</div>
+                    <p class="timeline-text">One of our favourite places, one we have visited many times, the Bronte
+                        cliffs. This was definitely the start of many things (including you scaring me with heights).
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczOMysrcBvwVj1Bj97lRJuqUo1XWR2hiF58u9KGmXOyWabS2Unknr0kUIevNf2gsTebmKKS_pVeA0tGloh1HiS-Fyoza2iXeOsk3FUiMcGH2IAmb3aRt4uIfqSPwDC-3YJ1czxkZVPoem-rHieLNSits8w=w938-h1251-s-no-gm?authuser=0"
+                    alt="First Date" class="timeline-image">
+                <div class="timeline-content">
+                    <div class="timeline-date">Sunsets Together :)</div>
+                    <p class="timeline-text">I love spending every moment with you and the fun adventures you always
+                        take me on.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczNd0vSn1kWu5mBNvL9KN0o10Cae3WLWP6ZC0krOFiLUk769lBGefV4JoMVqyEmc42pIqiM5rkvMdw9d3CkqHK33654_gTFxpyRGaoAPQmJ4-7Acav4B6W1e_T8FnqIsRVBLjFcDyNGJJdpZr5gMZj-81g=w1064-h798-s-no-gm?authuser=0"
+                    alt="Special Moment" class="timeline-image">
+                <div class="timeline-content">
+                    <div class="timeline-date">Our one year</div>
+                    <p class="timeline-text">One whole year together and when I got back from exchange. Crazy we are
+                        almost at two years together!</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczPhQs_9LYgyT9WdE9pYox1JFZlhYMpNYzvudCpdkj1xtJBHPcJE77yjKGpCLtDIitRuMJyVtKz5lTiCtcOaOM3FXpeVLI2nPOAE-gNqRy9k1_GR-rC8jr6LCXTGn_5UNrfXthcmC2l94LxZzIKEwoaMZQ=w1669-h1251-s-no-gm?authuser=0"
+                    alt="Now" class="timeline-image">
+                <div class="timeline-content">
+                    <div class="timeline-date">Georgia far away</div>
+                    <p class="timeline-text">Even across oceans, you're the first thing I think of when I wake up and
+                        the last before I sleep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Section -->
+    <section class="question-section">
+        <!-- Early stars appearing -->
+        <div class="early-stars">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+        </div>
+
+        <!-- Horizon glow -->
+        <div class="horizon-glow"></div>
+
+        <!-- Setting Sun -->
+        <div class="setting-sun">
+            <div class="sun-rays">
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+            </div>
+            <div class="sun-circle"></div>
+        </div>
+
+        <!-- Clouds -->
+        <div class="sunset-clouds">
+            <div class="cloud">
+                <span></span>
+                <span></span>
+            </div>
+            <div class="cloud">
+                <span></span>
+                <span></span>
+            </div>
+            <div class="cloud">
+                <span></span>
+            </div>
+            <div class="cloud">
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Water reflection -->
+        <div class="water-reflection">
+            <div class="reflection-shimmer"></div>
+        </div>
+
+        <h2>Will You Be My Valentine?</h2>
+        <div class="button-container">
+            <button class="btn btn-yes" onclick="showLove()">Yes! ❤️</button>
+            <button class="btn btn-no" onclick="runAway(this)">Maybe...</button>
+        </div>
+        <div id="response" style="margin-top: 3rem; font-size: 2rem; font-family: 'Cormorant Garamond', serif;"></div>
+    </section>
+
+    <!-- YAY Screen (hidden initially) -->
+    <div class="yay-screen" id="yayScreen">
+        <div class="yay-content">
+            <h1>YAY! 🎉</h1>
+            <p>I knew you'd say yes! ❤️<br>I love you more than all the sunsets we watch together.</p>
+            <button class="back-button" onclick="closeYayScreen()">Go back (To cuteness)</button>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe all elements with 'hidden' class
+        document.querySelectorAll('.hidden').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Button interactions
+        function showLove() {
+            const yayScreen = document.getElementById('yayScreen');
+            yayScreen.classList.add('active');
+
+            // Create massive confetti hearts animation
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfettiHeart();
+                }, i * 50);
+            }
+        }
+
+        function createConfettiHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'confetti-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function closeYayScreen() {
+            const yayScreen = document.getElementById('yayScreen');
+            yayScreen.classList.remove('active');
+
+            // Reset the maybe button
+            const maybeButton = document.querySelector('.btn-no');
+            if (maybeButton) {
+                maybeButton.style.position = '';
+                maybeButton.style.left = '';
+                maybeButton.style.top = '';
+                maybeButton.style.transition = '';
+                maybeButton.textContent = 'Maybe...';
+                maybeButton.onclick = function () { runAway(this); };
+                delete maybeButton.dataset.attempts;
+            }
+        }
+
+        function runAway(button) {
+            // Get current position before making it fixed
+            if (!button.dataset.attempts) {
+                const rect = button.getBoundingClientRect();
+                button.style.position = 'fixed';
+                button.style.left = rect.left + 'px';
+                button.style.top = rect.top + 'px';
+                button.style.transition = 'none';
+
+                // Force a reflow
+                button.offsetHeight;
+
+                // Now enable transition
+                button.style.transition = 'all 0.3s ease';
+            }
+
+            // Make the button move much more - anywhere on screen
+            const maxX = window.innerWidth - button.offsetWidth - 20;
+            const maxY = window.innerHeight - button.offsetHeight - 20;
+
+            let x, y;
+
+            // On first click, move to edges/corners only (avoid center)
+            if (!button.dataset.attempts) {
+                const edge = Math.floor(Math.random() * 4); // 0=top, 1=right, 2=bottom, 3=left
+
+                if (edge === 0) { // Top edge
+                    x = Math.random() * maxX;
+                    y = Math.random() * 100; // Top 100px
+                } else if (edge === 1) { // Right edge
+                    x = maxX - Math.random() * 100; // Right 100px
+                    y = Math.random() * maxY;
+                } else if (edge === 2) { // Bottom edge
+                    x = Math.random() * maxX;
+                    y = maxY - Math.random() * 100; // Bottom 100px
+                } else { // Left edge
+                    x = Math.random() * 100; // Left 100px
+                    y = Math.random() * maxY;
+                }
+
+                // Delay the movement slightly to ensure smooth transition
+                setTimeout(() => {
+                    button.style.left = x + 'px';
+                    button.style.top = y + 'px';
+                }, 10);
+            } else {
+                // Subsequent clicks can go anywhere
+                x = Math.random() * maxX;
+                y = Math.random() * maxY;
+                button.style.left = x + 'px';
+                button.style.top = y + 'px';
+            }
+
+            // After 3 attempts, change text
+            if (!button.dataset.attempts) {
+                button.dataset.attempts = 1;
+            } else {
+                button.dataset.attempts = parseInt(button.dataset.attempts) + 1;
+
+                if (button.dataset.attempts == 3) {
+                    button.textContent = "Okay yes! 😊";
+                    button.onclick = showLove;
+                }
+            }
+        }
+
+
+        // Gallery click functionality
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function () {
+                // Check if there's already an overlay
+                let overlay = this.querySelector('.gallery-text-overlay');
+
+                // If there's an existing overlay, don't create a new one
+                if (overlay) return;
+
+                // Get the caption from data attribute
+                const caption = this.dataset.caption;
+
+                // Create the text overlay element
+                overlay = document.createElement('div');
+                overlay.className = 'gallery-text-overlay';
+                overlay.textContent = caption;
+
+                // Add it to the gallery item
+                this.appendChild(overlay);
+
+                // Trigger show animation
+                setTimeout(() => {
+                    overlay.classList.add('show');
+                }, 10);
+
+                // Start fade out after 1 second
+                setTimeout(() => {
+                    overlay.classList.remove('show');
+                    overlay.classList.add('fade-out');
+
+                    // Remove element after fade animation completes
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 300);
+                }, 1000);
+            });
+        });
+
+    </script>
+</body>
+
+</html>
